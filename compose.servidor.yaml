@@ -1,0 +1,18 @@
+# Se suma a compose.yaml cuando la maqueta vive en un servidor compartido.
+# Lo activa docker/servidor/publicar.sh por medio de COMPOSE_FILE en .env.
+services:
+  bd:
+    mem_limit: 1g
+    cpus: 1
+  wordpress:
+    mem_limit: 1g
+    cpus: 1
+  web:
+    mem_limit: 128m
+    cpus: 0.5
+    volumes:
+      - ./docker/servidor/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./.acceso:/etc/nginx/acceso:ro
+  instalador:
+    mem_limit: 512m
+    cpus: 1
