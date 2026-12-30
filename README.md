@@ -60,3 +60,12 @@ El instalador descarga de wordpress.org la traducción al español y el plugin g
 - Las claves van en `.env`, que no se sube.
 - No se sube código de plugins de pago ni de terceros.
 - Fuera de una computadora local, el instalador exige contraseñas propias.
+
+## Publicar la maqueta en un servidor con otros sitios
+
+`docker/servidor/publicar.sh` monta la maqueta en un subdominio con contraseña. Requiere Ubuntu con Nginx instalado en el servidor.
+
+- `bash publicar.sh revisar` solo lee y muestra el estado del servidor.
+- `bash publicar.sh publicar` revisa, instala y comprueba que los demás sitios respondan igual que antes. Si algo no coincide, retira el subdominio. Repetirlo actualiza la maqueta.
+
+Las contraseñas se generan en el servidor y quedan en `/opt/noticias/.env`. Haz un respaldo antes de usarlo.
