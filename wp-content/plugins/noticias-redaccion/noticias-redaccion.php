@@ -29,6 +29,7 @@ register_activation_hook(
 	static function () {
 		noticias_registrar_tipos();
 		noticias_registrar_clasificacion();
+		noticias_registrar_canales();
 		noticias_dar_permisos_tecnico();
 		flush_rewrite_rules();
 	}

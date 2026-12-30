@@ -23,9 +23,9 @@ done
 if wp core is-installed 2>/dev/null; then
   echo "WordPress ya estaba instalado."
 else
-  wp core install --url="$WP_URL" --title="Cabecera" --admin_user="$WP_USUARIO" \
+  wp core install --url="$WP_URL" --title="Revela" --admin_user="$WP_USUARIO" \
     --admin_password="$WP_CLAVE" --admin_email="$WP_CORREO" --skip-email
-  wp option update blogdescription "Nombre provisional"
+  wp option update blogdescription "La noticia es solo el principio."
   wp user update "$WP_USUARIO" --display_name="Redacción" --nickname="Redacción" --user_nicename=redaccion --skip-email
   wp option update timezone_string "America/Mexico_City"
   wp option update date_format 'j \d\e F \d\e Y'
@@ -36,6 +36,12 @@ else
   wp rewrite structure '/nota/%postname%/'
   # Contenido con el que llega WordPress.
   wp post delete 1 2 3 --force || true
+fi
+
+# Las maquetas instaladas antes de definir la marca tenían un nombre provisional.
+if [ "$(wp option get blogname)" = "Cabecera" ]; then
+  wp option update blogname "Revela"
+  wp option update blogdescription "La noticia es solo el principio."
 fi
 
 # Se descargan de wordpress.org. Si no hay conexión, el portal abre y se reintenta en el próximo arranque.

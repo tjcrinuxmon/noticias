@@ -44,7 +44,7 @@ for (const boton of document.querySelectorAll('[data-copiar]')) {
 }
 
 // Al tocar el minuto de una cita, el audio se coloca en ese punto
-const audio = document.querySelector('.estreno audio');
+const audio = document.querySelector('.podcast audio');
 if (audio) {
 	const colocar = () => {
 		const minuto = document.getElementById(location.hash.slice(1))?.dataset.minuto;

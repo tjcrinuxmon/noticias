@@ -2,7 +2,7 @@
 
 Portal en WordPress para un medio de nueva creación. Este repositorio contiene el entorno de desarrollo, el tema propio y el plugin de redacción.
 
-El nombre "Cabecera", los colores y todo el contenido son provisionales. San Ejemplo, sus noticias y sus personajes son ficticios.
+El medio se llama Revela. Todo el contenido es provisional: San Ejemplo, sus noticias y sus personajes son ficticios.
 
 ## Abrirlo en Windows
 
@@ -43,7 +43,7 @@ Los cambios al tema y al plugin se ven al recargar la página.
 | `wp-content/themes/noticias` | Portada, nota, entrevista, investigación, listados y buscador |
 | `wp-content/plugins/noticias-redaccion` | Tipos de contenido, clasificación, campos y contenido de ejemplo |
 
-Los colores y las tipografías están al inicio de `style.css` y en `theme.json`. El nombre se cambia en Ajustes > Generales.
+Los colores por sección y las tipografías están al inicio de `style.css` y en `theme.json`; el logo, en `assets/marca`. Para dar color a una sección nueva, agrega su clase `tono-` en `style.css` y su nombre en `noticias_tono()`. Las fotos de `assets/muestra` están generadas con IA y solo se ven en la maqueta.
 
 El instalador descarga de wordpress.org la traducción al español y el plugin gratuito Secure Custom Fields, que muestra los formularios de captura.
 

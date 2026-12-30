@@ -12,8 +12,8 @@ $derivadas = noticias_relacionados( 'notas_derivadas' );
 $minutos   = array_column( $tramos, 'tiempo' );
 $grabada   = DateTimeImmutable::createFromFormat( '!Ymd', (string) noticias_campo( 'fecha_grabacion' ), wp_timezone() );
 ?>
-<article>
-	<div class="estreno">
+<article class="tono tono-entrevista">
+	<div class="estreno cinta">
 		<div class="caja">
 			<header>
 				<p class="seccion"><a href="<?php echo esc_url( get_post_type_archive_link( 'entrevista' ) ); ?>">Entrevista</a><?php echo $invitado ? ' con ' . esc_html( get_the_title( $invitado ) ) : ''; ?></p>
@@ -30,9 +30,6 @@ $grabada   = DateTimeImmutable::createFromFormat( '!Ymd', (string) noticias_camp
 					<?php endif; ?>
 				<?php endif; ?>
 			</div>
-			<?php if ( $audio ) : ?>
-				<audio controls preload="none" src="<?php echo esc_url( $audio ); ?>"></audio>
-			<?php endif; ?>
 			<p class="datos">
 				<?php if ( noticias_campo( 'duracion' ) ) : ?>
 					<span>Duración: <?php echo esc_html( noticias_campo( 'duracion' ) ); ?></span>
@@ -66,6 +63,16 @@ $grabada   = DateTimeImmutable::createFromFormat( '!Ymd', (string) noticias_camp
 						</li>
 						<?php endforeach; ?>
 					</ul>
+				</section>
+				<?php endif; ?>
+				<?php if ( $audio || noticias_es_maqueta() ) : ?>
+				<section class="podcast cinta tono-podcast">
+					<h2>Escúchala como podcast</h2>
+					<?php if ( $audio ) : ?>
+						<audio controls preload="none" src="<?php echo esc_url( $audio ); ?>"></audio>
+					<?php else : ?>
+						<p class="aviso">Aquí se integra el audio de la entrevista</p>
+					<?php endif; ?>
 				</section>
 				<?php endif; ?>
 				<?php if ( $tramos ) : ?>

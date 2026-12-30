@@ -12,7 +12,7 @@ DOMINIO=${DOMINIO:-noticias.systembe.tech}
 # El nombre empieza con zz para cargar al final y no volverse el sitio por omisión.
 VECINOS=${VECINOS:-"systembe.tech www.systembe.tech sicodeaj.org www.sicodeaj.org comisiones.sicodeaj.org staging.sicodeaj.org"}
 REPO=${REPO:-https://github.com/tjcrinuxmon/noticias.git}
-RAMA=${RAMA:-claude/project-thread-qkx1wh}
+RAMA=${RAMA:-claude/project-thread-6r5r04}
 CARPETA=/opt/noticias
 RETO=/var/www/noticias-reto
 MODO=${1:-revisar}

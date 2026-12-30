@@ -6,7 +6,7 @@ the_post();
 $documentos = noticias_documentos_publicos();
 $capitulos  = noticias_relacionados( 'capitulos' );
 ?>
-<article class="entrada caja">
+<article class="entrada caja <?php echo esc_attr( noticias_tono_de( get_post() ) ); ?>">
 	<header>
 		<?php echo noticias_seccion( get_post(), true ); // phpcs:ignore ?>
 		<h1><?php the_title(); ?></h1>
@@ -61,6 +61,7 @@ $capitulos  = noticias_relacionados( 'capitulos' );
 				?>
 			</section>
 			<?php endif; ?>
+			<?php noticias_espacio( 'lateral' ); ?>
 		</aside>
 	</div>
 </article>

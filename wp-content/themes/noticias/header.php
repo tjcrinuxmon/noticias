@@ -16,10 +16,10 @@
 	<div class="caja">
 		<p class="chico fecha"><?php echo esc_html( noticias_fecha( time(), true, true ) ); ?></p>
 		<div class="marca">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
-			<?php if ( get_bloginfo( 'description' ) ) : ?>
-				<p class="chico"><?php bloginfo( 'description' ); ?></p>
-			<?php endif; ?>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><picture>
+				<source media="(max-width: 860px)" srcset="<?php echo esc_url( noticias_archivo( 'marca/logo-corto-color.svg' ) ); ?>">
+				<img src="<?php echo esc_url( noticias_archivo( 'marca/logo-completo-color.svg' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			</picture></a>
 		</div>
 		<button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
 		<?php get_search_form(); ?>
