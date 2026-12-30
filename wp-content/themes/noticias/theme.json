@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"layout": { "contentSize": "680px", "wideSize": "940px" },
+		"color": {
+			"custom": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "tinta", "name": "Tinta", "color": "#12211f" },
+				{ "slug": "papel", "name": "Papel", "color": "#ffffff" },
+				{ "slug": "claro", "name": "Claro", "color": "#eff1ec" },
+				{ "slug": "petroleo", "name": "Petróleo", "color": "#00606b" },
+				{ "slug": "marcador", "name": "Marcador", "color": "#ffe066" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fontFamilies": [
+				{ "slug": "titulos", "name": "Archivo", "fontFamily": "Archivo, Arial, sans-serif", "fontFace": [ { "fontFamily": "Archivo", "fontWeight": "100 900", "fontStretch": "62% 125%", "src": [ "file:./assets/fuentes/archivo.woff2" ] } ] },
+				{ "slug": "lectura", "name": "Faustina", "fontFamily": "Faustina, Georgia, serif", "fontFace": [ { "fontFamily": "Faustina", "fontWeight": "300 800", "src": [ "file:./assets/fuentes/faustina.woff2" ] } ] }
+			]
+		}
+	}
+}

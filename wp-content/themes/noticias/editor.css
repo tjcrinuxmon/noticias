@@ -1,0 +1,4 @@
+/* El editor se parece a la nota publicada. */
+body { font: 20px/1.58 Faustina, Georgia, serif; color: #12211f; }
+h1, h2, h3, h4 { font-family: Archivo, Arial, sans-serif; font-stretch: 88%; line-height: 1.1; }
+blockquote { border: 0; font: 600 27px/1.25 Archivo, Arial, sans-serif; }
