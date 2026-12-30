@@ -50,6 +50,7 @@ El instalador descarga de wordpress.org la traducción al español y el plugin g
 ## Límites de esta versión
 
 - Todavía no hay flujo de aprobación, roles editoriales ni bitácora.
+- En notas y entrevistas, los campos propios están en el panel "Cajas meta", al pie del editor.
 - El carrusel muestra una selección cargada con el ejemplo o, sin ella, lo más reciente. Falta la pantalla para acomodarlo.
 - **No subas documentos reservados ni convenios reales.** El portal no los muestra, pero el archivo queda en la carpeta pública de WordPress hasta que exista el almacenamiento privado.
 - Los espacios publicitarios son solo un hueco con su medida.
