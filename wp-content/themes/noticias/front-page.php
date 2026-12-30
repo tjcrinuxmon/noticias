@@ -27,7 +27,7 @@ foreach ( noticias_secciones() as $s ) {
 			<ul tabindex="0" aria-label="Notas principales">
 				<?php foreach ( $abre as $i => $p ) : ?>
 				<li>
-					<article>
+					<article class="cinta <?php echo esc_attr( noticias_tono_de( $p ) ); ?>">
 						<?php echo get_the_post_thumbnail( $p, 'large', array( 'sizes' => '(max-width: 860px) 100vw, 830px', 'loading' => $i ? 'lazy' : 'eager', 'fetchpriority' => $i ? 'auto' : 'high' ) ); ?>
 						<div class="texto">
 							<?php echo noticias_es_pagado( $p->ID ) ? '<p class="etiqueta">' . esc_html( noticias_etiqueta_pagado( $p->ID ) ) . '</p>' : noticias_seccion( $p ); // phpcs:ignore ?>
@@ -51,7 +51,7 @@ foreach ( noticias_secciones() as $s ) {
 			<h2 class="titulo-bloque">Últimas noticias</h2>
 			<ol>
 				<?php foreach ( $ultimas as $p ) : ?>
-				<li>
+				<li class="<?php echo esc_attr( noticias_tono_de( $p ) ); ?>">
 					<time datetime="<?php echo esc_attr( get_the_date( 'c', $p ) ); ?>"><?php echo esc_html( get_the_time( 'H:i', $p ) ); ?></time>
 					<div>
 						<?php if ( noticias_es_pagado( $p->ID ) ) : ?>
@@ -66,12 +66,14 @@ foreach ( noticias_secciones() as $s ) {
 	</div>
 </div>
 
+<?php get_template_part( 'partes/canales' ); ?>
+
 <?php if ( $charlas ) : ?>
 	<?php
 	$p        = $charlas[0];
 	$invitado = (int) noticias_campo( 'invitado', $p->ID );
 	?>
-<section class="franja">
+<section class="franja cinta tono tono-entrevista">
 	<div class="caja">
 		<div class="franja-cabeza">
 			<h2>Entrevistas</h2>
@@ -119,7 +121,7 @@ foreach ( noticias_secciones() as $s ) {
 	<?php if ( $secciones ) : ?>
 		<?php list( $s, $notas ) = array_shift( $secciones ); ?>
 	<section class="bloque">
-		<h2 class="titulo-bloque"><a href="<?php echo esc_url( get_category_link( $s ) ); ?>"><?php echo esc_html( $s->name ); ?></a></h2>
+		<h2 class="titulo-seccion <?php echo esc_attr( noticias_tono( $s->slug ) ); ?>"><a href="<?php echo esc_url( get_category_link( $s ) ); ?>"><?php echo esc_html( $s->name ); ?></a></h2>
 		<div class="reparto">
 			<?php noticias_tarjeta( $notas[0], 'grande' ); ?>
 			<div class="renglones">
@@ -136,11 +138,11 @@ foreach ( noticias_secciones() as $s ) {
 </div>
 
 <?php if ( $inv ) : ?>
-<section class="expediente">
+<section class="expediente cinta tono tono-investigacion">
 	<div class="caja">
 		<?php echo get_the_post_thumbnail( $inv, 'large', array( 'sizes' => '(max-width: 860px) 92vw, 600px' ) ); ?>
 		<div>
-			<p class="seccion"><a href="<?php echo esc_url( get_post_type_archive_link( 'investigacion' ) ); ?>">Investigación</a></p>
+			<p class="seccion tono-investigacion"><a href="<?php echo esc_url( get_post_type_archive_link( 'investigacion' ) ); ?>">Investigación</a></p>
 			<h2><a href="<?php echo esc_url( get_permalink( $inv ) ); ?>"><?php echo esc_html( get_the_title( $inv ) ); ?></a></h2>
 			<ul class="hallazgos">
 				<?php foreach ( array_slice( noticias_campo( 'hallazgos', $inv->ID ), 0, 3 ) as $h ) : ?>
@@ -157,7 +159,7 @@ foreach ( noticias_secciones() as $s ) {
 	<div class="par">
 		<?php foreach ( $secciones as list( $s, $notas ) ) : ?>
 		<section>
-			<h2 class="titulo-bloque"><a href="<?php echo esc_url( get_category_link( $s ) ); ?>"><?php echo esc_html( $s->name ); ?></a></h2>
+			<h2 class="titulo-seccion <?php echo esc_attr( noticias_tono( $s->slug ) ); ?>"><a href="<?php echo esc_url( get_category_link( $s ) ); ?>"><?php echo esc_html( $s->name ); ?></a></h2>
 			<?php noticias_tarjeta( $notas[0], 'grande' ); ?>
 			<div class="renglones">
 				<?php

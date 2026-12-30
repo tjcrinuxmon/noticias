@@ -145,3 +145,34 @@ add_filter(
 		return $etiquetas;
 	}
 );
+
+/** Listados que no son un tipo ni una sección: /noticias/ solo notas y /podcast/ solo entrevistas con audio. */
+function noticias_registrar_canales(): void {
+	foreach ( array( 'noticias' => 'post', 'podcast' => 'entrevista' ) as $canal => $tipo ) {
+		add_rewrite_rule( "^$canal(?:/page/([0-9]+))?/?$", "index.php?post_type=$tipo&canal=$canal&paged=\$matches[1]", 'top' );
+	}
+}
+add_action( 'init', 'noticias_registrar_canales' );
+add_filter( 'query_vars', static fn( array $v ): array => array( ...$v, 'canal' ) );
+
+add_action(
+	'parse_query',
+	static function ( WP_Query $consulta ): void {
+		if ( is_admin() || ! $consulta->is_main_query() || ! $consulta->get( 'canal' ) ) {
+			return;
+		}
+		// Sin esto WordPress toma /noticias/ por la portada.
+		$consulta->is_home    = false;
+		$consulta->is_archive = true;
+		if ( 'podcast' === $consulta->get( 'canal' ) ) {
+			$consulta->set( 'meta_query', array( array( 'key' => 'audio', 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC' ) ) );
+		}
+	}
+);
+add_filter(
+	'document_title_parts',
+	static function ( array $partes ): array {
+		$canal = get_query_var( 'canal' );
+		return $canal ? array( 'title' => 'podcast' === $canal ? 'Podcast' : 'Noticias' ) + $partes : $partes;
+	}
+);

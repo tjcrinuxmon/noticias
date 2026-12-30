@@ -40,6 +40,22 @@ function noticias_es_maqueta(): bool {
 	return (bool) get_option( 'noticias_modo_maqueta' );
 }
 
+/** Dirección de un archivo de la marca o de muestra. */
+function noticias_archivo( string $ruta ): string {
+	return get_template_directory_uri() . '/assets/' . $ruta;
+}
+
+/** Clase con los colores de una sección; están en style.css. Una sección nueva sale en azul marino. */
+function noticias_tono( string $slug ): string {
+	$con_color = array( 'entrevista', 'investigacion', 'podcast', 'local', 'politica', 'economia', 'cultura', 'deportes' );
+	return 'tono tono-' . ( in_array( $slug, $con_color, true ) ? $slug : 'neutro' );
+}
+
+/** Colores de un contenido según su tipo o su sección. */
+function noticias_tono_de( WP_Post $p ): string {
+	return noticias_tono( 'post' === $p->post_type ? ( get_the_category( $p->ID )[0]->slug ?? '' ) : $p->post_type );
+}
+
 /** Secciones en el orden de portada. */
 function noticias_secciones(): array {
 	static $secciones = null;
@@ -51,20 +67,21 @@ function noticias_secciones(): array {
 	return $secciones;
 }
 
-/** Enlaces del menú: entrevistas e investigaciones primero, luego las secciones. */
+/** Enlaces del menú: entrevistas, investigaciones y podcast primero, luego las secciones. */
 function noticias_menu(): string {
 	$html = '';
 	foreach ( array( 'entrevista' => 'Entrevistas', 'investigacion' => 'Investigaciones' ) as $tipo => $nombre ) {
-		$html .= noticias_enlace_menu( (string) get_post_type_archive_link( $tipo ), $nombre, is_post_type_archive( $tipo ) || is_singular( $tipo ) );
+		$html .= noticias_enlace_menu( (string) get_post_type_archive_link( $tipo ), $nombre, ! get_query_var( 'canal' ) && ( is_post_type_archive( $tipo ) || is_singular( $tipo ) ), $tipo );
 	}
+	$html .= noticias_enlace_menu( home_url( '/podcast/' ), 'Podcast', 'podcast' === get_query_var( 'canal' ), 'podcast' );
 	foreach ( noticias_secciones() as $s ) {
-		$html .= noticias_enlace_menu( get_category_link( $s ), $s->name, is_category( $s->term_id ) || ( is_singular( 'post' ) && has_category( $s->term_id ) ) );
+		$html .= noticias_enlace_menu( get_category_link( $s ), $s->name, is_category( $s->term_id ) || ( is_singular( 'post' ) && has_category( $s->term_id ) ), $s->slug );
 	}
 	return "<ul>$html</ul>";
 }
 
-function noticias_enlace_menu( string $url, string $nombre, bool $actual ): string {
-	return sprintf( '<li><a href="%s"%s>%s</a></li>', esc_url( $url ), $actual ? ' aria-current="true"' : '', esc_html( $nombre ) );
+function noticias_enlace_menu( string $url, string $nombre, bool $actual, string $tono ): string {
+	return sprintf( '<li class="%s"><a href="%s"%s>%s</a></li>', esc_attr( noticias_tono( $tono ) ), esc_url( $url ), $actual ? ' aria-current="true"' : '', esc_html( $nombre ) );
 }
 
 /** Texto de sección o tipo que acompaña al titular. */
@@ -81,7 +98,7 @@ function noticias_seccion( WP_Post $p, bool $enlace = false ): string {
 		$nombre = $s->name;
 		$url    = get_category_link( $s );
 	}
-	return sprintf( '<p class="seccion">%s</p>', $enlace ? sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html( $nombre ) ) : esc_html( $nombre ) );
+	return sprintf( '<p class="seccion %s">%s</p>', esc_attr( noticias_tono_de( $p ) ), $enlace ? sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html( $nombre ) ) : esc_html( $nombre ) );
 }
 
 /** Fecha en español aunque no se haya podido descargar la traducción de WordPress. */
@@ -143,9 +160,9 @@ function noticias_tarjeta( WP_Post $p, string $clase = '', bool $foto = true ): 
  * en producción lo llena el módulo comercial con el filtro noticias_espacio.
  */
 function noticias_espacio( string $lugar ): void {
-	$medidas  = array( 'superior' => '970 × 90', 'lateral' => '300 × 250', 'intermedio' => '970 × 90' );
+	$medidas  = array( 'superior' => array( '970 × 90', '320 × 100' ), 'lateral' => array( '300 × 250', '300 × 250' ), 'intermedio' => array( '970 × 90', '320 × 100' ) );
 	$anuncio  = (string) apply_filters( 'noticias_espacio', '', $lugar );
-	$muestra  = noticias_es_maqueta() ? 'Espacio publicitario<br>' . $medidas[ $lugar ] : '';
+	$muestra  = noticias_es_maqueta() ? vsprintf( 'Espacio publicitario<br><span class="en-ancho">%s</span><span class="en-celular">%s</span>', $medidas[ $lugar ] ) : '';
 	$contenido = $anuncio ?: $muestra;
 	if ( $contenido ) {
 		printf( '<aside class="anuncio %s" aria-label="Publicidad"><div>%s</div></aside>', esc_attr( $lugar ), $contenido ); // phpcs:ignore
@@ -177,6 +194,16 @@ function noticias_foto(): void {
 	</figure>
 	<?php
 }
+
+// Ícono de la pestaña, salvo que se elija otro en Ajustes > Generales.
+add_action(
+	'wp_head',
+	static function (): void {
+		if ( ! has_site_icon() ) {
+			printf( '<link rel="icon" href="%s" type="image/svg+xml"><link rel="apple-touch-icon" href="%s">', esc_url( noticias_archivo( 'marca/icono-oscuro.svg' ) ), esc_url( noticias_archivo( 'marca/icono-180.png' ) ) );
+		}
+	}
+);
 
 // Mientras sea maqueta, los buscadores no deben indexar nada.
 add_filter( 'wp_robots', static fn( array $r ): array => noticias_es_maqueta() ? array( 'noindex' => true, 'nofollow' => true ) : $r );

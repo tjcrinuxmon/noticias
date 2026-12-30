@@ -6,6 +6,8 @@ if ( is_search() ) {
 	$titulo = 'Resultados de “' . get_search_query( false ) . '”';
 } elseif ( is_404() ) {
 	$titulo = 'Esta página no existe';
+} elseif ( get_query_var( 'canal' ) ) {
+	$titulo = 'podcast' === get_query_var( 'canal' ) ? 'Podcast' : 'Noticias';
 } elseif ( is_post_type_archive() ) {
 	$titulo = post_type_archive_title( '', false );
 } elseif ( is_category() || is_tag() || is_tax() ) {
@@ -15,10 +17,12 @@ if ( is_search() ) {
 } else {
 	$titulo = 'Noticias';
 }
-$total = (int) $GLOBALS['wp_query']->found_posts;
+$objeto = get_queried_object();
+$tono   = noticias_tono( get_query_var( 'canal' ) ?: ( $objeto instanceof WP_Post_Type ? $objeto->name : ( is_category() ? $objeto->slug : '' ) ) );
+$total  = (int) $GLOBALS['wp_query']->found_posts;
 ?>
 <div class="caja">
-	<header class="lista-cabeza">
+	<header class="lista-cabeza <?php echo esc_attr( $tono ); ?>">
 		<h1><?php echo esc_html( $titulo ); ?></h1>
 		<?php if ( is_search() ) : ?>
 			<p class="chico"><?php echo esc_html( 1 === $total ? '1 resultado' : number_format_i18n( $total ) . ' resultados' ); ?></p>
@@ -36,9 +40,16 @@ $total = (int) $GLOBALS['wp_query']->found_posts;
 		?>
 	</div>
 		<?php the_posts_pagination( array( 'prev_text' => 'Anterior', 'next_text' => 'Siguiente', 'screen_reader_text' => 'Páginas' ) ); ?>
+		<?php noticias_espacio( 'intermedio' ); ?>
 	<?php else : ?>
 	<div class="vacio">
-		<p><?php echo is_404() ? 'El enlace cambió o la nota se retiró. Prueba con el buscador o vuelve a la portada.' : 'No hay contenidos que mostrar. Prueba con otra palabra o revisa las secciones.'; ?></p>
+		<p><?php echo esc_html(
+			match ( true ) {
+				is_404()                                 => 'El enlace cambió o la nota se retiró. Prueba con el buscador o vuelve a la portada.',
+				'podcast' === get_query_var( 'canal' ) => 'Todavía no hay episodios. Aquí aparecen las entrevistas que tienen audio.',
+				default                                  => 'No hay contenidos que mostrar. Prueba con otra palabra o revisa las secciones.',
+			}
+		); ?></p>
 		<p style="margin-top:20px"><a class="boton" href="<?php echo esc_url( home_url( '/' ) ); ?>">Ir a la portada</a></p>
 	</div>
 	<?php endif; ?>

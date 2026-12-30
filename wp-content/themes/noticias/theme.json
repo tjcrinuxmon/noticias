@@ -8,17 +8,21 @@
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"palette": [
-				{ "slug": "tinta", "name": "Tinta", "color": "#12211f" },
+				{ "slug": "tinta", "name": "Azul marino", "color": "#111a2c" },
 				{ "slug": "papel", "name": "Papel", "color": "#ffffff" },
-				{ "slug": "claro", "name": "Claro", "color": "#eff1ec" },
-				{ "slug": "petroleo", "name": "Petróleo", "color": "#00606b" },
-				{ "slug": "marcador", "name": "Marcador", "color": "#ffe066" }
+				{ "slug": "claro", "name": "Claro", "color": "#f2f3f6" },
+				{ "slug": "violeta", "name": "Violeta", "color": "#5536dc" },
+				{ "slug": "magenta", "name": "Magenta", "color": "#c82f91" },
+				{ "slug": "naranja", "name": "Naranja", "color": "#f45c36" },
+				{ "slug": "marcador", "name": "Amarillo", "color": "#ffc043" },
+				{ "slug": "turquesa", "name": "Turquesa", "color": "#13a6a0" },
+				{ "slug": "azul", "name": "Azul", "color": "#3e8bf0" }
 			]
 		},
 		"typography": {
 			"customFontSize": false,
 			"fontFamilies": [
-				{ "slug": "titulos", "name": "Archivo", "fontFamily": "Archivo, Arial, sans-serif", "fontFace": [ { "fontFamily": "Archivo", "fontWeight": "100 900", "fontStretch": "62% 125%", "src": [ "file:./assets/fuentes/archivo.woff2" ] } ] },
+				{ "slug": "titulos", "name": "Figtree", "fontFamily": "Figtree, Arial, sans-serif", "fontFace": [ { "fontFamily": "Figtree", "fontWeight": "300 900", "src": [ "file:./assets/fuentes/figtree.woff2" ] } ] },
 				{ "slug": "lectura", "name": "Faustina", "fontFamily": "Faustina, Georgia, serif", "fontFace": [ { "fontFamily": "Faustina", "fontWeight": "300 800", "src": [ "file:./assets/fuentes/faustina.woff2" ] } ] }
 			]
 		}

@@ -8,7 +8,7 @@ if ( ! $relacionadas ) {
 	$relacionadas = get_posts( array( 'category__in' => wp_get_post_categories( get_the_ID() ), 'post__not_in' => array( get_the_ID() ), 'posts_per_page' => 3 ) );
 }
 ?>
-<article class="entrada caja">
+<article class="entrada caja <?php echo esc_attr( noticias_tono_de( get_post() ) ); ?>">
 	<header>
 		<?php echo noticias_seccion( get_post(), true ); // phpcs:ignore ?>
 		<h1><?php the_title(); ?></h1>
