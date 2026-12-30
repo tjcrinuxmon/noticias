@@ -1,0 +1,6 @@
+# Los scripts corren en Linux: sin esto, Git en Windows les cambia los saltos de línea y fallan.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jpg binary
+*.png binary
+*.woff2 binary
